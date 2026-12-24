@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" fill="none">
+  <title>叙影成章</title>
+  <rect width="72" height="72" rx="9" fill="#CB3424"/>
+  <g fill="#FFFCF4">
+    <path d="M9 15 33 23V59L9 51V46.5L15 48.5V42.5L9 40.5V36L15 38V32L9 30V25.5L15 27.5V21.5L9 19.5Z"/>
+    <path d="M39 23 54 9V45L39 59ZM60 20 64 18V51L47 59 60 47Z"/>
+  </g>
+</svg>

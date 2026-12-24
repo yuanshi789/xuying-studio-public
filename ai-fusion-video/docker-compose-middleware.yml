@@ -1,0 +1,31 @@
+# Run this file from the repository root after copying .env.example to .env.
+# The required values below intentionally have no public defaults.
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: ai-fusion-video-mysql
+    restart: unless-stopped
+    ports:
+      - "43306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-ai_fusion_video}
+      MYSQL_USER: ${MYSQL_USERNAME:-fusion}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}}
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  redis:
+    image: redis:7-alpine
+    container_name: ai-fusion-video-redis
+    restart: unless-stopped
+    ports:
+      - "46379:6379"
+    command: redis-server --requirepass ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}
+    volumes:
+      - redis_data:/data
+
+volumes:
+  mysql_data:
+  redis_data:

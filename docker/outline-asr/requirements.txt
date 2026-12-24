@@ -1,0 +1,6 @@
+fastapi==0.115.12
+uvicorn==0.34.2
+python-multipart==0.0.20
+faster-whisper==1.2.1
+rapidocr_onnxruntime==1.4.4
+av==16.1.0

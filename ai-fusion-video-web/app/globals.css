@@ -1,0 +1,544 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@ant-design/x-markdown/themes/light.css";
+@import "@ant-design/x-markdown/themes/dark.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Noto Sans SC Variable", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.4);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --outline-table-header: #f5f6f7;
+  --outline-table-header-foreground: #374151;
+  --background: #ffffff;
+  --foreground: #202124;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: #ffffff;
+  --popover-foreground: var(--foreground);
+  --primary: #202124;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f3f4;
+  --secondary-foreground: #202124;
+  --muted: #f6f7f8;
+  --muted-foreground: #667085;
+  --accent: #eef2f6;
+  --accent-foreground: #1f2937;
+  --success: #edf7ef;
+  --success-foreground: #246b36;
+  --destructive: #b3261e;
+  --cinnabar: #8f3b2c;
+  --border: #d0d5dd;
+  --input: #c7cdd5;
+  --ring: #344054;
+  --chart-1: #455957;
+  --chart-2: #a56f3f;
+  --chart-3: #4f7a8c;
+  --chart-4: #8e648e;
+  --chart-5: #d4844a;
+  --radius: .25rem;
+  --sidebar: #f8fafc;
+  --sidebar-foreground: #1f2937;
+  --sidebar-primary: #111827;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e9eef5;
+  --sidebar-accent-foreground: #111827;
+  --sidebar-border: #d9dee7;
+  --sidebar-ring: #344054;
+  --workspace-surface: var(--background);
+  --header-background: var(--background);
+}
+
+.dark {
+  color-scheme: dark;
+  --outline-table-header: #272b29;
+  --outline-table-header-foreground: #dedfd7;
+  --background: #191d1c;
+  --foreground: #f6f2e8;
+  --card: #202523;
+  --card-foreground: var(--foreground);
+  --popover: #262c29;
+  --popover-foreground: var(--foreground);
+  --primary: #f0e9d9;
+  --primary-foreground: #202521;
+  --secondary: #343a37;
+  --secondary-foreground: #eeeae0;
+  --muted: #2b2f2d;
+  --muted-foreground: #babbb2;
+  --accent: #353b36;
+  --accent-foreground: #eae4d3;
+  --success: #243e31;
+  --success-foreground: #a5dab9;
+  --destructive: #ff9f8e;
+  --cinnabar: #ff9e84;
+  --border: #737970;
+  --input: #747871;
+  --ring: #f9a18b;
+  --chart-1: #add4cc;
+  --chart-2: #e1ac7b;
+  --chart-3: #91c5d8;
+  --chart-4: #d5a6d8;
+  --chart-5: #edb77f;
+}
+
+/* Shared workspace hierarchy; component interactions keep their own transitions. */
+@layer components {
+  /* Work titles and controls share a clear, consistent UI typeface. */
+  .qm-work-title,
+  .qm-display {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .qm-page-header {
+    @apply border-b border-border/30 pb-6;
+  }
+  .qm-eyebrow {
+    @apply text-xs font-semibold tracking-widest text-primary;
+  }
+  .qm-surface {
+    @apply rounded-xl border border-border/30 bg-card;
+  }
+  .qm-field {
+    @apply rounded-lg border border-border/40 bg-card text-foreground;
+  }
+  .qm-workspace-heading {
+    @apply space-y-2;
+  }
+  .qm-workspace-heading h1 {
+    @apply text-3xl font-bold tracking-tight;
+  }
+  .qm-workspace-heading p {
+    @apply text-sm leading-6 text-muted-foreground;
+  }
+  .qm-workspace {
+    background: var(--workspace-surface);
+  }
+  .qm-header {
+    background: var(--header-background);
+  }
+  .qm-navigation {
+    background: var(--sidebar);
+  }
+  .qm-page-intro {
+    @apply border-b border-border/30 pb-6;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-weight: 400;
+    line-height: 1.6;
+    font-synthesis: none;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  /* 全局滚动条 - 现代精致风格 */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(0.75 0 0 / 20%) transparent;
+  }
+
+  .dark * {
+    scrollbar-color: oklch(1 0 0 / 12%) transparent;
+  }
+
+  /* Webkit 滚动条 */
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.75 0 0 / 20%);
+    border-radius: 9999px;
+    transition: background 0.2s;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.55 0 0 / 35%);
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background: oklch(1 0 0 / 12%);
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: oklch(1 0 0 / 25%);
+  }
+}
+
+/*
+ * 表单控件聚焦基线
+ *
+ * Shadcn 的焦点环由 box-shadow 实现，而组件自带的 transition-colors
+ * 不会过渡 box-shadow，导致聚焦与失焦时焦点环瞬间跳变。这里统一覆盖
+ * 共享控件和仍在使用的原生文本控件，同时保留各使用处自己的焦点配色。
+ */
+:where([data-slot="input"]:not([type="file"]),
+  [data-slot="textarea"],
+  [data-slot="select-trigger"],
+  input:not([type="file"]):not([type="hidden"]),
+  textarea,
+  select,
+  [contenteditable="true"]) {
+  transition-property: color, background-color, border-color, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  :where([data-slot="input"]:not([type="file"]),
+    [data-slot="textarea"],
+    [data-slot="select-trigger"],
+    input:not([type="file"]):not([type="hidden"]),
+    textarea,
+    select,
+    [contenteditable="true"]) {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* 助手内部导航按容器宽度切换。 */
+.assistant-shell,
+[data-assistant-dock-surface],
+[data-assistant-surface] {
+  container-type: inline-size;
+}
+
+.assistant-content {
+  container-type: inline-size;
+}
+
+@container (min-width: 400px) {
+  .assistant-starter-prompts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 720px) {
+  .assistant-starter-prompts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+[data-assistant-launcher-status="idle"] {
+  --assistant-launcher-accent: color-mix(in oklab, var(--primary) 36%, transparent);
+}
+
+[data-assistant-launcher-status="running"] {
+  --assistant-launcher-accent: color-mix(in oklab, var(--primary) 64%, transparent);
+}
+
+[data-assistant-launcher-status="completed"] {
+  --assistant-launcher-accent: color-mix(in oklab, oklch(0.696 0.17 162.48) 52%, transparent);
+}
+
+.assistant-launcher-waves {
+  --assistant-wave-color: var(--assistant-launcher-accent);
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  animation: assistant-waves-enter 240ms ease-out 80ms both;
+}
+
+.assistant-launcher-wave {
+  position: absolute;
+  inset: 0;
+  border-color: var(--assistant-wave-color);
+  border-style: solid;
+  border-width: 1px;
+  border-radius: 9999px;
+  opacity: 0;
+  animation: assistant-wave-breathe 3s linear infinite;
+  will-change: opacity, transform;
+}
+
+.assistant-launcher-wave:nth-child(2) {
+  animation-delay: -1s;
+}
+
+.assistant-launcher-wave:nth-child(3) {
+  animation-delay: -2s;
+}
+
+@keyframes assistant-wave-breathe {
+  0% {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+
+  8% {
+    opacity: 0.18;
+    transform: scale(1);
+  }
+
+  18% {
+    opacity: 0.72;
+    transform: scale(1.1);
+  }
+
+  70% {
+    opacity: 0.28;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+@keyframes assistant-waves-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/*
+ * Keep each Base UI portal above the floating/maximized assistant without
+ * overriding the component's internal stacking order. Nested portals (for
+ * example, a Select inside a Dialog) can then layer above their parent popup.
+ */
+body[data-assistant-layer="true"] > [data-base-ui-portal] {
+  position: relative;
+  z-index: 80;
+}
+
+.assistant-wide-only {
+  display: none;
+}
+
+.assistant-narrow-only {
+  display: flex;
+}
+
+.assistant-navigation {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 20;
+  display: flex;
+  width: min(320px, 86%);
+  flex-direction: column;
+  transform: translateX(-102%);
+  border-right: 1px solid color-mix(in oklab, var(--border) 30%, transparent);
+  background: color-mix(in oklab, var(--card) 95%, transparent);
+  box-shadow: 0 20px 60px -30px color-mix(in oklab, var(--foreground) 40%, transparent);
+  transition: transform 220ms ease-out;
+}
+
+.assistant-navigation-open {
+  transform: translateX(0);
+}
+
+@container (min-width: 650px) {
+  .assistant-wide-only {
+    display: flex !important;
+  }
+
+  .assistant-narrow-only {
+    display: none !important;
+  }
+
+  .assistant-navigation {
+    position: relative !important;
+    inset: auto !important;
+    z-index: auto !important;
+    width: 260px !important;
+    transform: none !important;
+    border-right: 1px solid color-mix(in oklab, var(--border) 20%, transparent) !important;
+    background: color-mix(in oklab, var(--card) 20%, transparent) !important;
+    box-shadow: none !important;
+    transition: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assistant-launcher-waves {
+    animation: none;
+  }
+
+  .assistant-launcher-wave {
+    animation: none;
+    inset: -9px;
+    border-width: 1px;
+    opacity: 0.5;
+    will-change: auto;
+  }
+
+  .assistant-launcher-wave:not(:first-child) {
+    display: none;
+  }
+
+  .assistant-shell * {
+    scroll-behavior: auto;
+  }
+
+  .assistant-navigation {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* Opaque surfaces keep small labels sharp. */
+:where([data-slot="select-content"], [data-slot="dialog-content"],
+  [data-slot="sheet-content"], [data-slot="popover-content"],
+  [data-slot="dropdown-menu-content"], .modal-surface) {
+  background-color: var(--popover);
+  backdrop-filter: none;
+  border-color: color-mix(in srgb, var(--border) 40%, transparent);
+}
+[data-slot="select-content"]::before { display: none; }
+/* 版本通知不能遮住弹窗内的确认操作。 */
+body:has([data-slot="dialog-content"]) .studio-version-notice { visibility: hidden; }
+:where([data-slot="dialog-overlay"], [data-slot="sheet-overlay"], .modal-overlay) {
+  background-color: color-mix(in srgb, var(--background) 70%, transparent);
+  backdrop-filter: none;
+}
+
+[data-slot="dialog-content"][data-variant="media-lightbox"] {
+  border-color: transparent;
+  background-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+/* View Transitions API - 主题切换动画（动画由 JS animate() 控制） */
+::view-transition-old(root) {
+  animation: none;
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  z-index: 9999;
+}
+
+/* contentEditable 空状态 placeholder */
+[contenteditable]:empty::before {
+  content: attr(data-placeholder);
+  color: var(--muted-foreground);
+  opacity: 1;
+  pointer-events: none;
+}
+
+/* 资产占位图流光效果 */
+@keyframes shimmer {
+
+  0%,
+  100% {
+    transform: translateX(-100%);
+  }
+
+  50% {
+    transform: translateX(100%);
+  }
+}
+
+.studio-title {
+  font-family: "Songti SC", STSong, "Noto Serif CJK SC", SimSun, serif;
+}
+.studio-wordmark {
+  font: 820 1.375rem/1.25 var(--font-sans);
+  letter-spacing: .025em;
+}
+.studio-page-title {
+  font-family: var(--font-sans);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -.02em;
+}
+.studio-select-text {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+@container (width < 56rem) {
+  .jm-project-table, .jm-project-table tbody, .jm-project-table tr { display: block; }
+  .jm-project-table colgroup { display: none; }
+  .jm-project-table th[scope="row"] { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; background: var(--muted); }
+  .jm-project-table th[scope="row"] > div { margin: 0; gap: 12px; }
+  .jm-project-table td { display: grid; grid-template-columns: 4rem 1fr; gap: 0 12px; border-top: 1px solid color-mix(in srgb, var(--border) 35%, transparent); }
+  .jm-project-table td::before { content: attr(data-label); font-size: 0.8125rem; color: var(--muted-foreground); line-height: 2rem; }
+  .jm-project-table td > * { grid-column: 2; min-width: 0; }
+}
+
+.studio-auth .studio-wordmark { font-size: 1.625rem; gap: .75rem; }
+.studio-auth .studio-wordmark img { width: 2.5rem; height: 2.5rem; }
+.studio-auth-form h1 { font-size: 1.875rem; font-weight: 650; letter-spacing: -.02em; }
+.studio-auth-form input { background-color: transparent; border-color: color-mix(in srgb, var(--border) 76%, transparent); }
+@media (max-width: 720px) {
+  .studio-wordmark { font-size: 1.125rem; gap: .5rem; }
+  .studio-wordmark img { width: 1.875rem; height: 1.875rem; }
+  .studio-auth .studio-wordmark { font-size: 1.375rem; gap: .625rem; }
+  .studio-auth .studio-wordmark img { width: 2.125rem; height: 2.125rem; }
+  .studio-auth-form h1 { font-size: 1.625rem; }
+}

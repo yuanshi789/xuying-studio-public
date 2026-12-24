@@ -1,0 +1,11 @@
+{
+  "kind": "original",
+  "title": "",
+  "episodes": [
+    {"episode": 56, "content": "Synthetic content without the required summary field."},
+    {"episode": 56, "summary": "Synthetic summary", "synopsis": "Synthetic synopsis", "content": "Synthetic content"}
+  ],
+  "events": [],
+  "characters": [],
+  "notes": []
+}
