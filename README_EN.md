@@ -1,15 +1,11 @@
 <p align="center">
-  <img src="assets/logo.png" alt="Xuying Studio logo" width="128" />
-</p>
-
-<p align="center">
-  <a href="README.md">简体中文</a> · <strong>English</strong>
+  <img src="assets/logo.png" alt="Xuying Studio logo" width="80" />
 </p>
 
 <h1 align="center">Xuying Studio · 叙影成章</h1>
 
 <p align="center">
-  An AI studio for short-drama writers and editors
+  A self-hosted AI outlining workspace for short-drama writers and editors
 </p>
 
 <p align="center">
@@ -17,16 +13,82 @@
   <a href="https://github.com/yuanshi789/xuying-studio-public/actions"><img src="https://img.shields.io/github/actions/workflow/status/yuanshi789/xuying-studio-public/ci.yml?label=CI" alt="CI" /></a>
   <img src="https://img.shields.io/badge/Java-21-ED8B00" alt="Java 21" />
   <img src="https://img.shields.io/badge/Next.js-16-000000" alt="Next.js 16" />
-  <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT" />
 </p>
 
 <p align="center">
-  <img src="docs/images/architecture.svg" alt="Xuying Studio architecture" width="960" />
+  <a href="README.md">简体中文</a> · <strong>English</strong> · <a href="#ui-preview">UI preview</a> · <a href="#quick-deployment-with-docker-compose">Quick start</a>
 </p>
+
+**Xuying Studio** turns a folder of episodes into an outline, a timeline of key events, and character profiles. You can also start with an existing Excel outline, describe how you want to adapt the story, and export the original, the rewrite, and a table of changes.
+
+<p align="center">
+  <img src="docs/images/rewrite-example-en.webp" alt="Illustrated adaptation: the lighthouse in Fogbound Echoes becomes a weather station in Snowline Echoes. Three taps of an ice axe replace three short whistles." width="960" />
+</p>
+
+**Illustrated example:** The story moves from a harbor to a mountain, and the siblings’ secret signal changes from three whistles to three taps of an ice axe. How do you change the clue in episode 1 without losing its payoff in episodes 6 and 7?
+
+## UI preview
+
+Follow *Fogbound Echoes* (雾港回声), a fictional seven-episode mystery. The screenshots show the running application in Chinese. All projects, progress indicators, and story excerpts use demo data.
+
+### 1. Import a series and track each episode
+
+Select a folder, check the episode numbers, and start extraction. Here, the first four drafts are ready, the fifth is being written, and the sixth video is being read. You can start reviewing drafts while the remaining episodes are processing.
+
+**Already have an outline?** Use the [three-sheet Excel template](ai-fusion-video-web/public/templates/outline-template.xlsx?raw=1) and select **Import original outline** to skip video extraction.
+
+![The dashboard shows five of seven videos read and four outlines drafted, with event and cast summaries and Excel export to follow](docs/images/extraction.webp)
+
+<details>
+<summary>Check episode numbers and extraction settings before uploading</summary>
+
+The studio reads episode numbers from filenames. Expand the list to correct them, choose a model, or adjust the length tolerance.
+
+![Seven video files with editable episode numbers, a model selector, and a length tolerance setting](docs/images/episode-check.webp)
+
+</details>
+
+### 2. Read one episode and trace a clue across the series
+
+In episode 1, Lin Ting hears her missing brother call for help over an old radio. The timestamp is 8 p.m. tomorrow. Expand the episode to read its synopsis and full outline, then check key events and character profiles to see who heard the signal and when it mattered.
+
+![The first episode of Fogbound Echoes expanded to show its synopsis and outline, followed by summaries of episodes 2 and 3](docs/images/outline.webp)
+
+<details>
+<summary>See the three key events and three character profiles</summary>
+
+![Key events with episode ranges and participants, followed by each character’s role, development, and outcome](docs/images/events-and-cast.webp)
+
+</details>
+
+### 3. Describe the adaptation and review each change
+
+Choose **Automatic replacement** and describe what to change and what to keep:
+
+> Move the search for a missing brother from a harbor to a snowy mountain. Keep the siblings’ secret signal and the distress call from tomorrow.
+
+The comparison table for *Snowline Echoes* (雪线回声) lists the reason and affected episodes for each change. Three taps of an ice axe replace the whistles when Lin Ting hears the signal in episode 1, sends it in episode 6, and reunites with her brother in episode 7.
+
+![The rewrite maps the lighthouse to a weather station, whistles to ice axe taps, and a ferry approaching a reef to climbers entering an avalanche zone](docs/images/rewrite.webp)
+
+<details>
+<summary>Already have a replacement workbook? Check which episodes a rule applies to</summary>
+
+Upload your own XLSX from the project list. If a rule says only “when the family secret is revealed,” the studio flags that row so an editor can confirm the episode numbers before generation continues.
+
+![Table-driven rewrite awaiting confirmation of a prop change in episodes 4 and 7](docs/images/scope-review.webp)
+
+</details>
+
+### 4. Review both versions and export to Excel
+
+Filter projects by what’s running, what needs review, and what’s complete. Open either outline from the same row or download the automatic rewrite’s comparison table. Each outline workbook has three sheets: episode outlines, key events, and character profiles.
+
+![The project list with status filters, original outlines, rewrite options, revised drafts, and download controls](docs/images/projects.webp)
 
 ## Overview
 
-**Xuying Studio** is a self-hostable AI video creation and episodic-outline workspace. It combines project management, scripts and storyboards, asset management, model integrations, Agent workflows, video-to-outline extraction, outline replacement, quality review, and workbook export in one application.
+Beyond outlines and rewrites, Xuying Studio includes project management, script and storyboard workspaces, asset management, model integrations, and agent workflows.
 
 This public repository contains the current source tree, database migrations, tests, Docker components, model capability presets, prompts, and reproducible setup instructions. It intentionally does **not** contain API keys, passwords, user data, source videos, runtime databases, historical acceptance evidence, or private server deployment materials. Configure those in your own environment.
 
@@ -58,15 +120,11 @@ This public repository contains the current source tree, database migrations, te
   <img src="docs/images/workflow.svg" alt="Video to outline and replacement workflow" width="960" />
 </p>
 
-## UI preview
-
-The screenshot below is from the locally runnable login page. No project data, account information, or model credentials are included in the image.
+## Stack
 
 <p align="center">
-  <img src="docs/images/login.jpg" alt="Xuying Studio login page" width="960" />
+  <img src="docs/images/architecture.svg" alt="Xuying Studio architecture" width="960" />
 </p>
-
-## Stack
 
 | Layer | Technology |
 | --- | --- |
@@ -83,7 +141,7 @@ Install Docker Engine and Docker Compose v2, then run:
 
 ```bash
 git clone https://github.com/yuanshi789/xuying-studio-public.git
-cd xuying-studio
+cd xuying-studio-public
 cp .env.example .env
 ```
 
@@ -220,7 +278,7 @@ The public checkout is designed to be verified from a clean environment. Test co
 ├── docker/                          # OCR, Codex runner, and Nginx components
 ├── tools/                           # local studio and media utilities
 ├── assets/                          # project branding
-├── docs/                            # public diagrams and reproducibility notes
+├── docs/                            # screenshots, diagrams, and reproducibility notes
 ├── docker-compose*.yml              # deployment and development stacks
 └── .env.example                     # environment template
 ```

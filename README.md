@@ -1,15 +1,11 @@
 <p align="center">
-  <img src="assets/logo.png" alt="叙影成章 Logo" width="128" />
+  <img src="assets/logo.png" alt="叙影成章 Logo" width="80" />
 </p>
 
-<p align="center">
-  <strong>简体中文</strong> · <a href="README_EN.md">English</a>
-</p>
-
-<h1 align="center">叙影成章 · Xuying Studio</h1>
+<h1 align="center">叙影成章 · Xuying&nbsp;Studio</h1>
 
 <p align="center">
-  面向短剧编剧与编辑的 AI 剧集大纲工作室
+  面向短剧编剧与编辑的 AI 大纲工作室
 </p>
 
 <p align="center">
@@ -17,16 +13,82 @@
   <a href="https://github.com/yuanshi789/xuying-studio-public/actions"><img src="https://img.shields.io/github/actions/workflow/status/yuanshi789/xuying-studio-public/ci.yml?label=CI" alt="CI" /></a>
   <img src="https://img.shields.io/badge/Java-21-ED8B00" alt="Java 21" />
   <img src="https://img.shields.io/badge/Next.js-16-000000" alt="Next.js 16" />
-  <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT" />
 </p>
 
 <p align="center">
-  <img src="docs/images/architecture.svg" alt="叙影成章系统架构图" width="960" />
+  <strong>简体中文</strong> · <a href="README_EN.md">English</a> · <a href="#界面预览">界面预览</a> · <a href="#快速部署docker-compose">快速部署</a>
 </p>
+
+**叙影成章**可以部署在自己的电脑或服务器上，把整部短剧的视频整理成分集大纲、核心事件和人物小传。你也可以直接导入已有的 Excel 大纲，写下改编要求，再分别导出原稿、替换稿和替换对照表。
+
+<p align="center">
+  <img src="docs/images/rewrite-example.webp" alt="改写示意：把《雾港回声》的灯塔换成《雪线回声》的气象站，兄妹的暗号从三声短哨变成三下冰镐敲击声" width="960" />
+</p>
+
+**改写示意**：把故事从海港搬到雪山，兄妹的暗号从短哨换成了冰镐声。第 1 集埋下的伏笔，怎么在第 6、7 集接回来？
+
+## 界面预览
+
+下面用一部虚构的 7 集短剧《雾港回声》走一遍流程。截图来自实际界面，项目、进度和剧情均为演示数据。
+
+### 1. 导入整部剧，逐集查看进度
+
+在工作台选择视频文件夹，核对集号后开始提取。图中第 5 集正在生成大纲，第 6 集还在读取视频，这时就可以开始审阅前 4 集的阶段稿。
+
+**已有原稿？** 按 [Excel 大纲模板](ai-fusion-video-web/public/templates/outline-template.xlsx?raw=1) 整理好三张表，点击「导入原文大纲」即可跳过视频提取。
+
+![大纲工作台：7 集中已读取 5 集、生成 4 集，后续将汇总事件与人物并导出表格](docs/images/extraction.webp)
+
+<details>
+<summary>查看上传前的集号核对与提取设置</summary>
+
+系统按文件名识别集号。展开清单可以修正集号，右侧可以选择提取模型、调整字数浮动。
+
+![工作台列出 7 个视频文件和识别到的集号，右侧可设置提取模型和字数浮动](docs/images/episode-check.webp)
+
+</details>
+
+### 2. 展开一集，追踪整部剧的线索
+
+第 1 集，林听从旧电台里听见哥哥的求救声。哥哥已失踪三年，电台报出的却是明晚八点。点击集号，展开剧情梗概和本集内容。想知道这段录音后来救了谁，可以接着看「核心事件」和「核心人物」。
+
+![《雾港回声》原文大纲：展开第 1 集查看剧情梗概和本集内容，并预览第 2、3 集简介](docs/images/outline.webp)
+
+<details>
+<summary>查看这部剧的 3 个核心事件和 3 位核心人物</summary>
+
+![事件表按集数关联关键人物，人物表列出林听、许渡和林远的身份、经历与结局](docs/images/events-and-cast.webp)
+
+</details>
+
+### 3. 指定改写方向，核对每条改动
+
+在「自动替换」里写下改编要求：
+
+> 把海港寻人故事搬到雪山，保留兄妹暗号和来自明天的求救信号。
+
+《雪线回声》的替换对照表列出每条改动的理由和涉及集数。沿着「三声短哨 → 三下冰镐敲击声」这一行，编辑就能核对三场戏：第 1 集听见暗号，第 6 集发出暗号，第 7 集凭暗号重逢。
+
+![自动替换对照表：灯塔改为气象站，短哨改为冰镐声，渡轮避礁改为登山队避开雪崩带](docs/images/rewrite.webp)
+
+<details>
+<summary>已有自己的替换表？查看如何确认改写范围</summary>
+
+在项目片单上传 XLSX 替换表。若规则只写了「揭晓身世时」而没有明确集号，系统会标出需要确认的行。编辑核对后再继续生成。
+
+![按表替换：核对内容类型和涉及集号，确认第 4、7 集的道具替换规则](docs/images/scope-review.webp)
+
+</details>
+
+### 4. 在项目片单核对两版，导出 Excel
+
+按「处理中」「待核对」「已完成」筛选项目。同一行可以分别打开原稿和替换稿，也能下载自动替换的对照表。大纲工作簿保留「原文大纲」「核心事件」「核心人物」三张表，方便编剧和编辑继续审稿。
+
+![项目片单：按状态筛选短剧，在同一行查看原文大纲、替换方式、替换稿和下载入口](docs/images/projects.webp)
 
 ## 项目简介
 
-**叙影成章**是一个可自部署的 AI 视频创作与剧集大纲工作室。它把项目管理、剧本与分镜工作区、素材管理、模型接入、Agent 工作流以及短剧大纲提取和替换放在同一个应用中。
+除了大纲提取和改写，叙影成章还提供项目管理、剧本与分镜工作区、素材管理、模型接入和 Agent 工作流。
 
 本公开仓库来自本机可运行版本，包含当前源码、数据库迁移、测试、Docker 组件、模型能力预设、提示词和可复现的启动说明。仓库**不包含 API Key、密码、用户数据、视频原片、运行数据库、历史验收证据或私有服务器部署资料**；这些内容必须由使用者在自己的环境中配置。
 
@@ -58,15 +120,11 @@
   <img src="docs/images/workflow.svg" alt="视频到大纲再到替换稿的工作流" width="960" />
 </p>
 
-## 界面预览
-
-下面是本机可运行版本的登录页截图；项目数据、账号和模型密钥不会随截图发布。
+## 技术栈
 
 <p align="center">
-  <img src="docs/images/login.jpg" alt="叙影成章登录页" width="960" />
+  <img src="docs/images/architecture.svg" alt="叙影成章系统架构图" width="960" />
 </p>
-
-## 技术栈
 
 | 层 | 技术 |
 | --- | --- |
@@ -83,7 +141,7 @@
 
 ```bash
 git clone https://github.com/yuanshi789/xuying-studio-public.git
-cd xuying-studio
+cd xuying-studio-public
 cp .env.example .env
 ```
 
@@ -218,7 +276,7 @@ git status --short
 ├── docker/                          # OCR、Codex runner、Nginx 组件
 ├── tools/                           # 本机工作室和媒体工具
 ├── assets/                          # 项目标识资源
-├── docs/                            # 公开架构图与复现说明
+├── docs/                            # 界面截图、架构图与复现说明
 ├── docker-compose*.yml              # 部署与开发编排
 └── .env.example                     # 环境变量模板
 ```
